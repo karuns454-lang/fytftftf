@@ -1,0 +1,357 @@
+/* =================================================================================================== */
+/* ==  EAGLE CRASH V10 - STYLESHEET FINAL (By @MOHAMEDMARWAN13)    == */
+/* ================================================================== */
+
+:root {
+    --primary-bg: #05080f;
+    --secondary-bg: rgba(10, 25, 50, 0.3);
+    --accent-red: #ff3b5f;
+    --accent-blue: #00d2ff;
+    --accent-green: #28a745;
+    --accent-gold: #ffc300; 
+    --text-primary: #f0f0f0;
+    --text-secondary: #8a9bc7;
+    --glow-red: rgba(255, 59, 95, 0.5);
+    --glow-blue: rgba(0, 210, 255, 0.6);
+    --glow-green: rgba(43, 147, 72, 0.6);
+    --glow-yellow: rgba(255, 195, 0, 0.6);
+    --success-green: #39ff14;
+    --warning-orange: #ff9800;
+    --error-red: var(--accent-red);
+    --ice-blue: #7dffff;
+    --ice-glow: rgba(125, 255, 255, 0.7);
+    --primary-color: #6a0dad;
+    --secondary-color: #ff4d94;
+    --accent-color: #00ffff;
+    --dark-bg: #0a0a1a;
+    --card-bg: rgba(20, 10, 40, 0.7);
+    --fakhm-bg: #000010; /* Black-blue background */
+}
+
+/* -- الإعدادات الأساسية -- */
+html, body {
+    height: 100%; width: 100%; margin: 0; padding: 0;
+    font-family: 'Almarai', sans-serif;
+    color: var(--text-primary);
+    overflow: hidden;
+}
+
+body {
+    display: flex; flex-direction: column;
+    justify-content: flex-start; align-items: center;
+    background-color: var(--primary-bg);
+    background-image: url('https://i.postimg.cc/TwGtWp1s/MAFIA-gif.gif');
+    background-size: cover; background-position: center;
+    position: relative;
+}
+
+body::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(5, 8, 15, 0.3); z-index: -1;
+}
+
+/* ================================================================== */
+/* ==  نظام الشاشات (Screen System)                             == */
+/* ================================================================== */
+
+.screen {
+    display: none; 
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 998;
+    padding: 15px;
+    box-sizing: border-box;
+    opacity: 0; 
+    transition: opacity 0.5s ease-in-out; 
+}
+
+.screen.active {
+    display: flex;
+    opacity: 1;
+}
+
+#loginScreen, #getCodeScreen, #splashScreen {
+    background: transparent;
+    justify-content: center;
+}
+
+#mainApp {
+    padding: 0;
+    justify-content: center;
+}
+
+#mainApp.active { 
+    background: linear-gradient(135deg, var(--dark-bg) 0%, #1a0630 100%);
+}
+
+/* -- محتوى الشاشات -- */
+.screen-content-wrapper { display: flex; flex-direction: column; justify-content: space-between; align-items: center; width: 100%; height: 100%; }
+.login-top-content { flex-shrink: 0; width: 100%; display: flex; flex-direction: column; align-items: center; }
+.login-center-content { flex-grow: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; width: 100%; }
+.login-bottom-content { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; padding-bottom: 10px; }
+
+/* Splash Screen */
+.splash-logo-container { display: flex; justify-content: center; align-items: center; flex-grow: 1; }
+.splash-logo { width: 220px; height: 220px; animation: pulse-fade 4s infinite ease-in-out; }
+@keyframes pulse-fade { 0%, 100% { opacity: 0.4; transform: scale(0.98); } 50% { opacity: 1; transform: scale(1.02); } }
+.loading-bar-container { position: absolute; bottom: 5%; left: 50%; transform: translateX(-50%); width: 85%; max-width: 400px; height: 14px; background-color: white; border-radius: 10px; overflow: hidden; border: 1px solid var(--accent-blue); box-shadow: 0 0 20px var(--glow-blue); padding: 2px; }
+.loading-bar-progress { width: 0%; height: 100%; background: var(--accent-blue); border-radius: 8px; transition: width 14.5s cubic-bezier(0.25, 1, 0.5, 1); }
+
+/* -- العناصر العلوية (Login, etc.) -- */
+.top-boxes-container { position: absolute; top: 15px; left: 15px; right: 15px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.online-box, .version-box { display: flex; align-items: center; justify-content: center; width: auto; padding: 8px 15px; font-size: 0.8rem; backdrop-filter: blur(5px); direction: ltr; gap: 8px; background-color: transparent; border: none; border-radius: 0; box-shadow: none; background-size: 100% 100%; background-repeat: no-repeat; }
+.online-box { background-image: url('https://i.postimg.cc/nLTD0zTd/botm.png'); color: var(--accent-gold); }
+.version-box { background-image: url('https://i.postimg.cc/T30VHC3Z/ghh.png'); color: var(--accent-blue); }
+.online-box span, .version-box span { color: var(--text-primary); } 
+.online-icon { width: 20px; height: 20px; }
+
+.promo-code-bar-new { direction: ltr; display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 100%; height: 45px; padding: 0 25px; background-color: transparent; border: none; border-radius: 0; box-shadow: none; background-image: url('https://i.postimg.cc/rwH1kz5z/lin1.png'); background-size: 100% 100%; background-repeat: no-repeat; margin-bottom: 15px; }
+.promo-code-bar-new .promo-text-group { display: flex; align-items: center; gap: 8px; color: var(--text-primary); font-size: 0.8rem; font-weight: bold; }
+.promo-code-bar-new .promo-text-group b { color: var(--accent-gold); font-weight: 800; }
+.promo-code-bar-new .promo-text-group img { height: 16px; }
+.promo-code-bar-new .copy-icon-btn { background: none; border: none; color: var(--accent-gold); cursor: pointer; padding: 5px; }
+
+/* Ice Form Wrapper */
+.form-wrapper-v2 { width: 100%; max-width: 320px; padding: 15px; margin-bottom: 15px; background: rgba(125, 255, 255, 0.1); border: 1px solid silver; border-radius: 15px; box-shadow: 0 0 25px rgba(125, 255, 255, 0.3); display: flex; flex-direction: column; gap: 15px; }
+
+/* Ice Input Fields */
+.input-field-v4 { display: flex; align-items: center; background-color: var(--ice-blue); border-radius: 10px; padding: 4px; }
+.input-icon-v4 { flex-shrink: 0; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; }
+.input-icon-v4 img { width: 22px; height: 22px; filter: brightness(0); }
+.input-text-v4 { flex: 1; background-color: rgba(0, 0, 0, 0.8); color: white; font-size: 1rem; border-radius: 6px; padding: 10px; border: 1px solid var(--ice-blue); outline: none; font-family: monospace; letter-spacing: 0.05em; }
+.input-text-v4::placeholder { color: var(--text-secondary); }
+
+/* Mahbook Buttons */
+.submit-btn-new.mahbook {
+    width: auto;
+    min-width: 280px;
+    max-width: 320px;
+    padding: 0 25px;
+    height: 45px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent url('https://i.postimg.cc/T30VHC3Z/ghh.png') no-repeat center center;
+    background-size: 100% 100%;
+    border: none;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 15px;
+}
+.submit-btn-new.mahbook.square {
+    width: 150px; 
+    height: 50px; 
+    min-width: auto;
+}
+.submit-btn-new.mahbook:hover { transform: scale(1.05); }
+
+.get-code-btn-new { display: inline-flex; flex-direction: row-reverse; align-items: center; justify-content: center; gap: 10px; width: auto; min-width: 280px; max-width: 320px; padding: 0 25px; height: 45px; background: transparent url('https://i.postimg.cc/T30VHC3Z/ghh.png') no-repeat center center / 100% 100%; border: none; color: var(--text-primary); font-weight: bold; font-size: 1rem; cursor: pointer; transition: all 0.3s ease; }
+.get-code-btn-new:hover { transform: scale(1.03); } 
+.get-code-btn-new::before { content: ''; display: block; width: 25px; height: 25px; background: url('https://i.postimg.cc/K82mhBZ8/4bcb1fb72d1d08efa44efa5ceb712ec7.gif') no-repeat center center / contain; }
+
+.glowing-btn-space.square {
+    width: 150px; 
+    height: 50px; 
+    min-width: auto;
+    padding: 0;
+    border-radius: 15px; 
+}
+.glowing-btn-space { display: inline-flex; align-items: center; justify-content: center; width: auto; min-width: 280px; max-width: 320px; padding: 0 25px; height: 45px; border: 2px solid var(--accent-blue); border-radius: 50px; color: var(--accent-blue); background-color: transparent; font-size: 1rem; font-weight: 700; text-decoration: none; position: relative; overflow: hidden; transition: all 0.3s ease; box-shadow: 0 0 10px var(--glow-blue), inset 0 0 10px var(--glow-blue); }
+.glowing-btn-space::before { content: ''; position: absolute; top: 50%; left: 50%; width: 300%; height: 300%; background: conic-gradient(from 0deg, transparent, var(--accent-blue), transparent 20%); transform: translate(-50%, -50%); animation: rotate 4s linear infinite; opacity: 0.5; }
+.glowing-btn-space span { z-index: 1; }
+.glowing-btn-space:hover { color: white; box-shadow: 0 0 20px var(--glow-blue), 0 0 30px var(--glow-blue), inset 0 0 10px var(--glow-blue); }
+
+/* Login screen logo */
+.animated-logo-container {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin-top: 70px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* [MODIFIED] Small logo for Get Code screen */
+.animated-logo-container.small {
+    width: 140px;
+    height: 140px;
+    margin-top: 40px; /* Adjusted margin */
+    margin-bottom: 15px;
+}
+.flicker-logo { position: absolute; width: 100%; height: 100%; object-fit: contain; animation: slow-flicker-effect 1.5s infinite; filter: drop-shadow(0 0 20px var(--glow-blue)); }
+@keyframes slow-flicker-effect { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.3; transform: scale(0.98); } }
+
+/* [MODIFIED] Developer button for login screen */
+.dev-button-login {
+    text-decoration: none;
+    color: var(--accent-gold);
+    width: auto;
+    min-width: 220px;
+    font-size: 0.9rem;
+}
+
+/* --- أنماط صفحة الحصول على الكود --- */
+/* GIF Uploader */
+.dual-upload-container-v4 { display: flex; justify-content: space-between; width: 100%; gap: 15px; }
+.gif-upload-box { flex: 1; height: 140px; border-radius: 15px; cursor: pointer; position: relative; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.2); }
+.gif-background { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform 0.3s ease; }
+.gif-upload-box:hover .gif-background { transform: scale(1.1); }
+.upload-preview-v4 { position: absolute; inset: 5px; background-size: cover; background-position: center; opacity: 0; z-index: 1; transition: opacity 0.5s ease; border-radius: 10px; border: 1px solid var(--accent-blue); }
+
+/* --- تصميم اختيار المنصات --- */
+.platform-selector-container { width: 100%; max-width: 320px; border: 1px solid var(--accent-blue); border-radius: 14px; padding: 8px; display: flex; gap: 10px; margin-bottom: 15px; background-color: rgba(0, 174, 255, 0.1); box-shadow: 0 0 15px var(--glow-blue); }
+.platform-option { flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; padding: 8px; border-radius: 10px; border: 2px solid transparent; transition: all 0.3s ease; background-color: rgba(0,0,0,0.3); }
+.platform-option img { height: 24px; width: auto; }
+.checkbox-wrapper { width: 20px; height: 20px; border: 2px solid #888; border-radius: 50%; display: flex; justify-content: center; align-items: center; transition: all 0.3s; }
+.checkbox-inner { width: 10px; height: 10px; background-color: white; border-radius: 50%; transform: scale(0); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.platform-option.selected { background-color: var(--accent-blue); }
+.platform-option.selected .checkbox-wrapper { border-color: white; }
+.platform-option.selected .checkbox-inner { transform: scale(1); }
+
+/* ================================================================== */
+/* ==  تصميم الرسايل الفخم النهائي v2                 == */
+/* ================================================================== */
+
+#simple-alert-modal { backdrop-filter: blur(8px); background-color: rgba(0, 0, 0, 0.8); z-index: 10001; display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; justify-content: center; align-items: center; padding: 15px; box-sizing: border-box; }
+.fakhm-alert-content {
+    background: var(--fakhm-bg);
+    border-radius: 15px;
+    width: 100%;
+    max-width: 380px;
+    padding: 25px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    border: 1px solid;
+    animation: pulse-once 0.5s ease-out;
+}
+@keyframes pulse-once {
+    0% { transform: scale(0.95); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.fakhm-alert-close { position: absolute; top: 10px; right: 15px; background: none; border: none; color: #666; font-size: 2rem; cursor: pointer; transition: color 0.3s; z-index: 10; }
+.fakhm-alert-close:hover { color: white; }
+
+.fakhm-alert-icon { width: 60px; height: 60px; margin-bottom: 15px; }
+.fakhm-alert-icon svg { width: 100%; height: 100%; }
+.fakhm-alert-icon .draw { stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw-icon 1s 0.2s ease-out forwards; }
+@keyframes draw-icon { to { stroke-dashoffset: 0; } }
+
+.fakhm-alert-title { font-size: 1.8rem; font-weight: 700; margin-bottom: 15px; }
+.fakhm-alert-body { font-size: 1rem; line-height: 1.7; color: var(--text-secondary); margin-bottom: 25px; font-weight: 400; }
+.fakhm-alert-body b { font-weight: 700; color: var(--text-primary); }
+.fakhm-alert-footer { width: 100%; }
+.fakhm-alert-button { background: #222; color: white; border: 1px solid #444; border-radius: 8px; padding: 10px 30px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: all 0.3s ease; }
+.fakhm-alert-button:hover { background: #333; border-color: #666; }
+
+/* Type-specific styles */
+.fakhm-alert-content.success { border-color: var(--success-green); box-shadow: 0 0 20px rgba(57, 255, 20, 0.3); }
+.fakhm-alert-content.success .fakhm-alert-title { color: var(--success-green); }
+.fakhm-alert-content.success .draw { stroke: var(--success-green); stroke-width: 2; fill: none; }
+
+.fakhm-alert-content.error { border-color: var(--error-red); box-shadow: 0 0 20px var(--glow-red); }
+.fakhm-alert-content.error .fakhm-alert-title { color: var(--error-red); }
+.fakhm-alert-content.error .draw { stroke: var(--error-red); stroke-width: 2; fill: none; }
+
+.fakhm-alert-content.warning { border-color: var(--warning-orange); box-shadow: 0 0 20px rgba(255, 152, 0, 0.3); }
+.fakhm-alert-content.warning .fakhm-alert-title { color: var(--warning-orange); }
+.fakhm-alert-content.warning .draw { stroke: var(--warning-orange); stroke-width: 2; fill: none; }
+
+.fakhm-alert-content.info { border-color: var(--accent-blue); box-shadow: 0 0 20px var(--glow-blue); }
+.fakhm-alert-content.info .fakhm-alert-title { color: var(--accent-blue); }
+.fakhm-alert-content.info .draw { stroke: var(--accent-blue); stroke-width: 2; fill: none; }
+
+/* New "Fakhm" Instructions Modal */
+.fakhm-modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); z-index: 10000; justify-content: center; align-items: center; }
+.fakhm-modal-overlay .fakhm-alert-content { border-color: var(--accent-blue); box-shadow: 0 0 20px var(--glow-blue); }
+.fakhm-modal-overlay .fakhm-alert-title { color: var(--accent-blue); }
+.fakhm-modal-overlay .fakhm-alert-icon svg { fill: var(--accent-blue); }
+
+#snackbar { visibility: hidden; min-width: 250px; background-color: #111; color: #fff; text-align: center; border-radius: 12px; padding: 16px; position: fixed; z-index: 10002; left: 50%; transform: translateX(-50%); bottom: 30px; font-size: 1rem; border: 1px solid var(--accent-blue); box-shadow: 0 0 20px var(--glow-blue); }
+#snackbar.show { visibility: visible; animation: fadein 0.5s, fadeout 0.5s 2.5s; }
+@keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+@keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+
+/* Promo Code Alert */
+#custom-alert-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.85); backdrop-filter: blur(10px); justify-content: center; align-items: center; z-index: 10001; padding: 15px; box-sizing: border-box; }
+.alert-modal-content-new { background: linear-gradient(170deg, #1a0521, #0c0f1e); color: white; padding: 25px; border-radius: 25px; width: 100%; max-width: 360px; text-align: center; border: 1px solid var(--accent-gold); box-shadow: 0 0 40px rgba(255, 195, 0, 0.4); position: relative; overflow: hidden; }
+.promo-gif-container { width: 120px; height: 120px; margin: -70px auto 10px auto; border-radius: 50%; border: 4px solid var(--accent-gold); background-color: #000; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.5); z-index: 2; position: relative; }
+.promo-gif-container img { width: 100%; height: 100%; object-fit: cover; }
+.alert-modal-content-new h3 { font-size: 1.4rem; margin-bottom: 15px; color: var(--accent-gold); text-shadow: 0 0 10px var(--accent-gold); }
+.alert-modal-content-new p { font-size: 1rem; line-height: 1.7; color: #ccc; }
+.alert-modal-content-new b { color: var(--accent-gold); font-weight: bold; }
+.alert-modal-buttons { display: flex; gap: 10px; margin-top: 25px; }
+.alert-modal-button { flex: 1; padding: 12px; border-radius: 12px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: all 0.3s ease; border: none; }
+.alert-modal-button.primary { background-color: var(--accent-blue); color: white; }
+.alert-modal-button.primary:hover { background-color: #00a0cc; box-shadow: 0 0 15px var(--glow-blue); }
+.alert-modal-button.secondary { background-color: transparent; color: white; border: 1px solid #555; }
+.alert-modal-button.secondary:hover { background-color: rgba(255,255,255,0.1); border-color: #888; }
+
+/* ================================================================== */
+/* ==  أنماط واجهة اللعب الجديدة (V10)                             == */
+/* ================================================================== */
+
+#mainApp .stars { position:absolute; top:0; left:0; width:100%; height:100%; z-index:1; overflow:hidden; }
+#mainApp .star { position:absolute; background:white; border-radius:50%; animation:twinkle var(--duration,5s) infinite ease-in-out; }
+@keyframes twinkle { 0%,100%{opacity:0.2;}50%{opacity:1;} }
+#mainApp .container { width:100%; max-width:500px; text-align:center; padding:20px; z-index:10; position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center; }
+#mainApp .header { margin-bottom:30px; }
+#mainApp .header h1 { font-size:2.8rem; margin-bottom:10px; background:linear-gradient(90deg,var(--secondary-color),var(--accent-color)); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:0 0 15px var(--glow-color); letter-spacing:1px; }
+#mainApp .header p { font-size:1.1rem; color:rgba(255,255,255,0.7); }
+#mainApp .game-card { background:var(--card-bg); border-radius:20px; padding:30px; box-shadow:0 10px 30px rgba(0,0,0,0.5); border:1px solid rgba(106,13,173,0.4); position:relative; overflow:hidden; margin-bottom:30px; }
+#mainApp .game-card::before { content:""; position:absolute; top:-50%; left:-50%; width:200%; height:200%; background:conic-gradient(transparent,rgba(188,38,255,0.2),transparent 30%); animation:rotate 6s linear infinite; z-index:-1; }
+@keyframes rotate {100%{transform:rotate(360deg);}}
+#mainApp #timer-container { background:linear-gradient(90deg,rgba(106,13,173,0.7),rgba(255,77,148,0.7)); padding:15px 25px; border-radius:50px; margin-bottom:30px; box-shadow:0 5px 15px rgba(0,0,0,0.3); }
+#mainApp #timer { font-size:1.8rem; font-weight:bold; letter-spacing:2px; text-shadow:0 0 10px var(--accent-color); }
+#mainApp .value-container { position:relative; margin:40px 0; }
+#mainApp #crashValue { font-size:4.5rem; font-weight:bold; text-shadow:0 0 20px var(--accent-color); transition:all .3s ease; letter-spacing:2px; }
+#mainApp #crashValue.error-text { color: var(--error-red); text-shadow: 0 0 20px var(--glow-red); }
+#mainApp .glitch { animation:glitch-animation 2s infinite; }
+@keyframes glitch-animation { 0% {transform:translate(0);opacity:1;} 20% {transform:translate(-3px,3px);opacity:0.8;text-shadow:0 0 10px var(--secondary-color);} 40% {transform:translate(-3px,-3px);opacity:0.6;text-shadow:0 0 10px var(--accent-color);} 60% {transform:translate(3px,3px);opacity:0.9;text-shadow:0 0 15px var(--secondary-color);} 80% {transform:translate(3px,-3px);opacity:0.7;text-shadow:0 0 15px var(--accent-color);} 100% {transform:translate(0);opacity:1;text-shadow:0 0 20px var(--accent-color);} }
+#mainApp .controls { display:flex; justify-content:center; gap:15px; margin-top:20px; }
+#mainApp .btn { padding:12px 25px; border:none; border-radius:50px; font-size:1.1rem; font-weight:bold; cursor:pointer; display:flex; align-items:center; gap:8px; transition:all .3s; }
+#mainApp .btn-primary { background:linear-gradient(90deg,var(--primary-color),var(--secondary-color)); color:white; }
+#mainApp .btn-secondary { background:rgba(255,255,255,0.1); color:white; border:1px solid rgba(255,255,255,0.2); }
+
+/* Developer button and logo layout */
+.footer-stack {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+#mainApp #logo { width:70px; height:70px; cursor:pointer; transition:all .3s; }
+#mainApp .floating { animation:floating 3s ease-in-out infinite; }
+@keyframes floating {0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);} }
+.dev-button-main {
+    text-decoration: none;
+    color: var(--accent-gold);
+    width: auto;
+    min-width: 250px; /* Larger width */
+    font-size: 1rem; /* Larger font */
+}
+
+@media(max-width:600px){ 
+    #mainApp .container{padding:15px;} 
+    #mainApp .header h1{font-size:2.2rem;} 
+    #mainApp .game-card{padding:20px;} 
+    #mainApp #crashValue{font-size:3.5rem;} 
+    #mainApp #timer{font-size:1.5rem;} 
+    #mainApp .btn{padding:10px 20px;font-size:1rem;} 
+}
